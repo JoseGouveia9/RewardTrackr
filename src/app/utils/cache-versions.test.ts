@@ -5,7 +5,7 @@ vi.mock("@/i18n", () => ({ default: {} }));
 vi.mock("@/features/minerwars/utils/comparison", () => ({ invalidateMinerWarsCache: vi.fn() }));
 
 const CURRENT_VERSIONS = {
-  rt_records_version: "5",
+  rt_records_version: "6",
   rt_minerwars_version: "7",
 };
 
@@ -59,5 +59,41 @@ describe("reconcileCacheVersions pricing migration", () => {
 
     expect(reconcileCacheVersions(true)).toBe(false);
     expect(store.has("rt_pricecache")).toBe(true);
+  });
+
+  it("drops outdated records once without clearing MinerWars or historical prices", () => {
+    const store = stubLocalStorage({
+      ...syncedUser,
+      rt_records_version: "5",
+      rt_pricing_version: "1",
+      "rt_reward_solo-mining": "{}",
+      rt_reward_minerwars: "{}",
+      rt_pricecache: "{}",
+    });
+
+    expect(reconcileCacheVersions(true)).toBe(true);
+    expect(store.has("rt_reward_solo-mining")).toBe(false);
+    expect(store.has("rt_reward_minerwars")).toBe(true);
+    expect(store.has("rt_pricecache")).toBe(true);
+    expect(store.get("rt_records_version")).toBe("6");
+    expect(reconcileCacheVersions(true)).toBe(false);
+  });
+
+  it("drops outdated MinerWars payouts once without clearing solo mining or historical prices", () => {
+    const store = stubLocalStorage({
+      ...syncedUser,
+      rt_minerwars_version: "6",
+      rt_pricing_version: "1",
+      "rt_reward_solo-mining": "{}",
+      rt_reward_minerwars: "{}",
+      rt_pricecache: "{}",
+    });
+
+    expect(reconcileCacheVersions(true)).toBe(true);
+    expect(store.has("rt_reward_minerwars")).toBe(false);
+    expect(store.has("rt_reward_solo-mining")).toBe(true);
+    expect(store.has("rt_pricecache")).toBe(true);
+    expect(store.get("rt_minerwars_version")).toBe("7");
+    expect(reconcileCacheVersions(true)).toBe(false);
   });
 });
