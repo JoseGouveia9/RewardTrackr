@@ -129,7 +129,7 @@ const REWARD_CONFIGS: RewardConfig[] = [
             end: new Date().toISOString(),
           },
         },
-        type: ["income-kw-consumed-royalty"],
+        type: ["income-kw-consumed-royalty", "income-maintenance-royalty"],
       },
       pagination: { skip, limit: 100 },
     }),
