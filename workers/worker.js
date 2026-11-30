@@ -4,6 +4,7 @@ import {
   handleDefaultProxy,
   handleSeProxy,
   handleBonusMinerProxy,
+  handleReferralProxy,
   handleMexcProxy,
 } from "./routes/proxy.js";
 import { fetchAndStoreDailyPrices, handlePricesRoute } from "./routes/prices.js";
@@ -98,6 +99,13 @@ export default {
       corsHeaders: CORS_HEADERS,
     });
     if (bonusMinerProxyResponse) return bonusMinerProxyResponse;
+
+    const referralProxyResponse = await handleReferralProxy({
+      url,
+      request,
+      corsHeaders: CORS_HEADERS,
+    });
+    if (referralProxyResponse) return referralProxyResponse;
 
     const mexcProxyResponse = await handleMexcProxy({
       url,

@@ -6,6 +6,7 @@ compatibility_date = "2025-03-21"
 routes = [
 	{ pattern = "rewardtrackr.com/se/*", zone_name = "rewardtrackr.com" },
 	{ pattern = "rewardtrackr.com/bm/*", zone_name = "rewardtrackr.com" },
+	{ pattern = "rewardtrackr.com/ref/*", zone_name = "rewardtrackr.com" },
 	{ pattern = "rewardtrackr.com/cc/*", zone_name = "rewardtrackr.com" },
 	{ pattern = "rewardtrackr.com/api/*", zone_name = "rewardtrackr.com" },
 	{ pattern = "rewardtrackr.com/view/*", zone_name = "rewardtrackr.com" },
