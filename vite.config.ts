@@ -36,6 +36,11 @@ export default defineConfig({
         changeOrigin: true,
         rewrite: (requestPath) => requestPath.replace(/^\/gomining-api\/bm/, ""),
       },
+      "/gomining-api/ref": {
+        target: "https://referral-api.bounty.gomining.com",
+        changeOrigin: true,
+        rewrite: (requestPath) => requestPath.replace(/^\/gomining-api\/ref/, ""),
+      },
       "/gomining-api": {
         target: "https://api.gomining.com",
         changeOrigin: true,

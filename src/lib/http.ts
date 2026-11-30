@@ -142,6 +142,14 @@ export function resolveBonusMinerApiBase(): string {
   );
 }
 
+export function resolveReferralApiBase(): string {
+  return resolveBase(
+    import.meta.env.VITE_REFERRAL_API_BASE as string | undefined,
+    "/ref",
+    "https://referral-api.bounty.gomining.com",
+  );
+}
+
 /**
  * MEXC sends no CORS headers, so browsers always reach it through a same-origin /mexc proxy (the
  * Vite dev/preview server locally, the Worker on rewardtrackr.com); only non-browser callers go direct.

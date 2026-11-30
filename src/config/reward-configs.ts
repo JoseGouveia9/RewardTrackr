@@ -1,8 +1,9 @@
 import type { CursorPaginationItem, RewardConfig, RewardGroup, RewardKey } from "@/types/rewards";
-import { resolveApiBase } from "@/lib/http";
+import { resolveApiBase, resolveReferralApiBase } from "@/lib/http";
 import { ALL_TRANSACTION_FROM_TYPES } from "./wallet-types";
 
 const API = resolveApiBase();
+const REFERRAL_API = resolveReferralApiBase();
 
 const API_SE =
   (import.meta.env.VITE_API_SE_BASE as string | undefined)?.replace(/\/$/, "") ?? `${API}/se`;
@@ -89,7 +90,7 @@ const REWARD_CONFIGS: RewardConfig[] = [
     sheetName: "Referrals",
     sheetType: "standard",
     enrichType: "existing-price",
-    apiUrl: `${API}/api/ref-program/get-my`,
+    apiUrl: `${REFERRAL_API}/api/ref-program/get-my`,
     pageSize: 100,
     pagination: "skip",
     buildBody: (skip: number) => ({
@@ -117,7 +118,7 @@ const REWARD_CONFIGS: RewardConfig[] = [
     sheetName: "Ambassador",
     sheetType: "multi-currency",
     enrichType: "existing-price",
-    apiUrl: `${API}/api/ref-program/get-my`,
+    apiUrl: `${REFERRAL_API}/api/ref-program/get-my`,
     pageSize: 100,
     pagination: "skip",
     buildBody: (skip: number) => ({
