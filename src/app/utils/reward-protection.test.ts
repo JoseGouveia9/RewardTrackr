@@ -55,12 +55,14 @@ describe("solo mining reward protection", () => {
     expect(record.protectedPoolReward).toBeCloseTo(0.000107658936, 14);
     expect(record.protectedMaintenanceGMT).toBeCloseTo(14.287260268166, 10);
     expect(record.protectedMaintenanceUSD).toBeCloseTo(14.287260268166 * 0.3408, 10);
+    expect(record.satsPerTh).toBeCloseTo(((0.000114696331 + 1.5221e-8) * 1e8) / 260.2415, 10);
   });
 
   it("leaves days without reward protection untouched", async () => {
     const record = await transformSoloMining(normalDay, 1);
 
     expect(record.maintenanceGMT).toBeCloseTo(15.313631133683, 10);
+    expect(record.satsPerTh).toBeCloseTo((0.000113239363 * 1e8) / 260.2415, 10);
     expect(record.protectedPoolReward).toBeUndefined();
     expect(record.protectedMaintenanceGMT).toBeUndefined();
   });

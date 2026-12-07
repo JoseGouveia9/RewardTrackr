@@ -123,7 +123,8 @@ export async function transformSoloMining(
   accessToken?: string,
 ): Promise<MiningEnrichedRecord> {
   const amounts = transformMiningAmounts(raw, fiatRate);
-  const { poolReward } = amounts;
+  // Sats/TH measures the whole farm's yield, so count the pool share zeroed by reward protection.
+  const poolReward = amounts.poolReward + (amounts.protectedPoolReward ?? 0);
   const totalPower = raw.totalPower ?? 0;
   let satsPerTh = totalPower > 0 ? (poolReward * 1e8) / totalPower : undefined;
   let energyEfficiency =
