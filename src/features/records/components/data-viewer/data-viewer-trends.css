@@ -22,6 +22,16 @@
   opacity: 0.9;
 }
 
+.dv-warning-icon {
+  cursor: default;
+  color: #f7931a;
+  line-height: 0;
+}
+
+.dv-formula-tooltip--warning {
+  max-width: 260px;
+}
+
 .dv-formula-tooltip {
   display: none;
   position: absolute;

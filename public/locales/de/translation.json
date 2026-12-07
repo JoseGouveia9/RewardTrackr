@@ -74,6 +74,7 @@
     "reward": "Belohnung",
     "noData": "Keine gecachten Daten für diese Tabelle. Exportier sie zuerst aus dem Hauptbereich.",
     "newStructure": "Diese Tabelle hat eine neue Struktur. Exportier sie neu, um die aktuellen Daten zu laden.",
+    "rewardProtection": "Reward Protection ausgelöst: An diesem Tag waren die Wartungskosten eines oder mehrerer Miner höher als ihre Belohnung, und da Reward Protection aktiv ist, wurden diese Miner auf null gesetzt. Entfernt: {{pool}} Pool-Belohnung und {{maintenance}} Wartung.",
     "fetchingData": "Daten werden abgerufen...",
     "noFilterResults": "Keine Ergebnisse für die ausgewählten Filter.",
     "viewRecords": "{{alias}}-Datensätze anzeigen",

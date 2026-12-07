@@ -74,6 +74,7 @@
     "reward": "Recompensa",
     "noData": "No hay datos en caché para esta hoja. Expórtala primero desde el panel principal.",
     "newStructure": "Esta tabla tiene una nueva estructura. Por favor, vuelve a exportar para cargar los datos actualizados.",
+    "rewardProtection": "Protección de recompensa activada: este día el mantenimiento de uno o más mineros superó su recompensa y, con la Protección de Recompensa activa, esos mineros se pusieron a cero. Eliminado: {{pool}} de recompensa del pool y {{maintenance}} de mantenimiento.",
     "fetchingData": "Obteniendo datos...",
     "noFilterResults": "Sin resultados para los filtros seleccionados.",
     "viewRecords": "Ver registros de {{alias}}",

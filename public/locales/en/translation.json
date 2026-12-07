@@ -77,6 +77,7 @@
     "reward": "Reward",
     "noData": "No cached data for this sheet. Export it first from the main panel.",
     "newStructure": "This table has a new structure. Please re-export to load the updated data.",
+    "rewardProtection": "Reward protection triggered: on this day the maintenance of one or more miners exceeded their reward, and with Reward Protection on, those miners were zeroed. Removed: {{pool}} of pool reward and {{maintenance}} of maintenance.",
     "fetchingData": "Fetching data...",
     "noFilterResults": "No results for the selected filters.",
     "viewRecords": "View {{alias}} records",

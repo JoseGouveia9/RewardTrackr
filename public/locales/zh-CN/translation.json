@@ -74,6 +74,7 @@
     "reward": "奖励",
     "noData": "此表格没有缓存数据。请先从主面板导出。",
     "newStructure": "此表格有新结构。请重新导出以加载更新的数据。",
+    "rewardProtection": "已触发奖励保护：当天一台或多台矿机的维护费超过其奖励，由于开启了奖励保护，这些矿机已归零。已移除：池奖励 {{pool}}，维护费 {{maintenance}}。",
     "fetchingData": "正在获取数据...",
     "noFilterResults": "所选筛选条件无结果。",
     "viewRecords": "查看 {{alias}} 的记录",

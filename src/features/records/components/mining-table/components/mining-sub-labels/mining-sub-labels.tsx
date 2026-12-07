@@ -15,6 +15,8 @@ export interface MiningRow {
   btcPriceAtTime?: number;
   btcPriceGmt?: number;
   btcPriceFiat?: number;
+  protectedPoolReward?: number;
+  protectedMaintenance?: number;
 }
 
 const formatSats = (value: number) =>

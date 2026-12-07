@@ -74,6 +74,7 @@
     "reward": "Ricompensa",
     "noData": "Nessun dato in cache per questo foglio. Esportalo prima dal pannello principale.",
     "newStructure": "Questa tabella ha una nuova struttura. Riesporta per caricare i dati aggiornati.",
+    "rewardProtection": "Protezione ricompensa attivata: in questo giorno la manutenzione di uno o più miner ha superato la loro ricompensa e, con la Protezione ricompensa attiva, quei miner sono stati azzerati. Rimossi: {{pool}} di ricompensa del pool e {{maintenance}} di manutenzione.",
     "fetchingData": "Recupero dati...",
     "noFilterResults": "Nessun risultato per i filtri selezionati.",
     "viewRecords": "Visualizza i record di {{alias}}",

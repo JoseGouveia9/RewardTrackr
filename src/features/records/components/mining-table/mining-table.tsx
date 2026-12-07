@@ -121,6 +121,14 @@ export function MiningTable({
         btcPriceAtTime: optionalNumber(record.btcPriceAtTime),
         btcPriceGmt: optionalNumber(record.btcPriceGmt),
         btcPriceFiat: fiatPricePerBtc(record),
+        protectedPoolReward:
+          record.protectedPoolReward != null
+            ? getRecordField(record, currency, "protectedPoolReward")
+            : undefined,
+        protectedMaintenance:
+          record.protectedMaintenance != null
+            ? getRecordField(record, currency, "protectedMaintenance")
+            : undefined,
       };
     });
   }, [entry, currency, rewardKey]);
@@ -175,6 +183,7 @@ export function MiningTable({
   }
 
   const icon = <MiningCurrencyIcon currency={currency} fiatCode={fiatCode} />;
+  const currencyLabel = currency === "FIAT" ? fiatCode : currency;
   const trendClass = trendsExiting
     ? "dv-trends-exiting"
     : trendsAnimating
@@ -289,6 +298,14 @@ export function MiningTable({
             </td>
             <td>
               <IconValue text={formatCurrencyValue(row.poolReward, currency)} icon={icon} />
+              {(row.protectedPoolReward != null || row.protectedMaintenance != null) && (
+                <InfoTooltip variant="warning">
+                  {t("dataViewer.rewardProtection", {
+                    pool: `${formatCurrencyValue(row.protectedPoolReward ?? 0, currency)} ${currencyLabel}`,
+                    maintenance: `${formatCurrencyValue(row.protectedMaintenance ?? 0, currency)} ${currencyLabel}`,
+                  })}
+                </InfoTooltip>
+              )}
               <PoolRewardSubLabels
                 currency={currency}
                 fiatCode={fiatCode}

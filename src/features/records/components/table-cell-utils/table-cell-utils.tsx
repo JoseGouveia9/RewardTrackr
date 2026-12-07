@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import type { DateRange } from "../../types";
 import { formatDate, formatDateTime, getDateBounds } from "../../utils";
 import { DateRangeFilter } from "../date-range-filter/date-range-filter";
-import { InfoIcon, TrendDeltaIcon } from "@/components/icons";
+import { InfoIcon, TrendDeltaIcon, WarningIcon } from "@/components/icons";
 import { FiatIcon, UsdIcon } from "@/components/icons/currency-icons";
 
 const INFO_ICON = <InfoIcon className="dv-info-icon" />;
@@ -46,9 +46,11 @@ export function Fraction({
 export function InfoTooltip({
   children,
   align = "center",
+  variant = "info",
 }: {
   children: ReactNode;
   align?: "center" | "right" | "left";
+  variant?: "info" | "warning";
 }) {
   const modifierClass =
     align === "right"
@@ -58,8 +60,12 @@ export function InfoTooltip({
         : "";
   return (
     <span className="dv-info-wrap">
-      {INFO_ICON}
-      <span className={`dv-formula-tooltip${modifierClass}`}>{children}</span>
+      {variant === "warning" ? <WarningIcon size={13} className="dv-warning-icon" /> : INFO_ICON}
+      <span
+        className={`dv-formula-tooltip${modifierClass}${variant === "warning" ? " dv-formula-tooltip--warning" : ""}`}
+      >
+        {children}
+      </span>
     </span>
   );
 }

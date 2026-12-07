@@ -74,6 +74,7 @@
     "reward": "Récompense",
     "noData": "Aucune donnée en cache pour cette feuille. Exporte-la d'abord depuis le panneau principal.",
     "newStructure": "Ce tableau a une nouvelle structure. Réexporte pour charger les données mises à jour.",
+    "rewardProtection": "Protection des récompenses déclenchée : ce jour-là, la maintenance d'un ou plusieurs mineurs a dépassé leur récompense et, la Protection des récompenses étant active, ces mineurs ont été mis à zéro. Retiré : {{pool}} de récompense du pool et {{maintenance}} de maintenance.",
     "fetchingData": "Récupération des données...",
     "noFilterResults": "Aucun résultat pour les filtres sélectionnés.",
     "viewRecords": "Voir les enregistrements de {{alias}}",
