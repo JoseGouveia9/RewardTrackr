@@ -299,19 +299,20 @@ export function MiningTable({
               <IconValue text={formatCurrencyValue(row.poolReward, currency)} icon={icon} />
               {(row.protectedPoolReward != null || row.protectedMaintenance != null) && (
                 <InfoTooltip variant="warning">
+                  <div className="dv-protection-title">{t("dataViewer.rewardProtectionTitle")}</div>
                   <div>{t("dataViewer.rewardProtection")}</div>
                   <div className="dv-protection-removed">
                     {t("dataViewer.rewardProtectionRemoved")}
                   </div>
-                  <div>
-                    {t("dataViewer.poolReward")}:{" "}
+                  <div className="dv-protection-row">
+                    <span>{t("dataViewer.poolReward")}</span>
                     <IconValue
                       text={formatCurrencyValue(row.protectedPoolReward ?? 0, currency)}
                       icon={icon}
                     />
                   </div>
-                  <div>
-                    {t("dataViewer.maintenance")}:{" "}
+                  <div className="dv-protection-row">
+                    <span>{t("dataViewer.maintenance")}</span>
                     <IconValue
                       text={formatCurrencyValue(row.protectedMaintenance ?? 0, currency)}
                       icon={icon}
