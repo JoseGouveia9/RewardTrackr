@@ -13,7 +13,7 @@ import {
   LOCAL_STORAGE_KEY_SYNC_ALIAS,
 } from "@/lib/storage-keys";
 
-const RECORDS_VERSION = 6;
+const RECORDS_VERSION = 7;
 const MINERWARS_VERSION = 7;
 const PRICING_VERSION = 1;
 
