@@ -183,7 +183,6 @@ export function MiningTable({
   }
 
   const icon = <MiningCurrencyIcon currency={currency} fiatCode={fiatCode} />;
-  const currencyLabel = currency === "FIAT" ? fiatCode : currency;
   const trendClass = trendsExiting
     ? "dv-trends-exiting"
     : trendsAnimating
@@ -300,10 +299,24 @@ export function MiningTable({
               <IconValue text={formatCurrencyValue(row.poolReward, currency)} icon={icon} />
               {(row.protectedPoolReward != null || row.protectedMaintenance != null) && (
                 <InfoTooltip variant="warning">
-                  {t("dataViewer.rewardProtection", {
-                    pool: `${formatCurrencyValue(row.protectedPoolReward ?? 0, currency)} ${currencyLabel}`,
-                    maintenance: `${formatCurrencyValue(row.protectedMaintenance ?? 0, currency)} ${currencyLabel}`,
-                  })}
+                  <div>{t("dataViewer.rewardProtection")}</div>
+                  <div className="dv-protection-removed">
+                    {t("dataViewer.rewardProtectionRemoved")}
+                  </div>
+                  <div>
+                    {t("dataViewer.poolReward")}:{" "}
+                    <IconValue
+                      text={formatCurrencyValue(row.protectedPoolReward ?? 0, currency)}
+                      icon={icon}
+                    />
+                  </div>
+                  <div>
+                    {t("dataViewer.maintenance")}:{" "}
+                    <IconValue
+                      text={formatCurrencyValue(row.protectedMaintenance ?? 0, currency)}
+                      icon={icon}
+                    />
+                  </div>
                 </InfoTooltip>
               )}
               <PoolRewardSubLabels

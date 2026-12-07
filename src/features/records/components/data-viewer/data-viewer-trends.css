@@ -32,6 +32,11 @@
   max-width: 260px;
 }
 
+.dv-protection-removed {
+  margin-top: 6px;
+  font-weight: 600;
+}
+
 .dv-formula-tooltip {
   display: none;
   position: absolute;
