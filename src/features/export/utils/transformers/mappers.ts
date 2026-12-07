@@ -36,7 +36,13 @@ function transformMiningAmounts(raw: SoloMiningRawRecord | MinerWarsRawRecord, f
   const gmtPrice = raw.incomeStatistic?.gmtPrice ?? 0;
 
   const rawMaintenanceBtc = (raw.c1InBtc ?? 0) + (raw.c2InBtc ?? 0);
-  const rawMaintenanceGmt = (raw.c1MaintenanceInGmt ?? 0) + (raw.c2MaintenanceInGmt ?? 0);
+  const billedMaintenanceGmt = (raw.c1MaintenanceInGmt ?? 0) + (raw.c2MaintenanceInGmt ?? 0);
+  // c1/c2MaintenanceInGmt still include reward-protected miners; the charged fields don't.
+  const hasChargedMaintenance =
+    raw.chargedC1MaintenanceInGmt != null || raw.chargedC2MaintenanceInGmt != null;
+  const rawMaintenanceGmt = hasChargedMaintenance
+    ? (raw.chargedC1MaintenanceInGmt ?? 0) + (raw.chargedC2MaintenanceInGmt ?? 0)
+    : billedMaintenanceGmt;
 
   const canConvertMaintenance = gmtPrice > 0 && btcPrice > 0;
   const maintenanceGMT =
@@ -74,6 +80,39 @@ function transformMiningAmounts(raw: SoloMiningRawRecord | MinerWarsRawRecord, f
     rewardInFiat: rewardInUSD * fiatRate,
     btcPriceAtTime: btcPrice > 0 ? btcPrice : undefined,
     btcPriceGmt: btcPrice > 0 && gmtPrice > 0 ? btcPrice / gmtPrice : undefined,
+    ...protectedAmounts(raw, poolReward, billedMaintenanceGmt - rawMaintenanceGmt, fiatRate),
+  };
+}
+
+/**
+ * On reward-protection days the protected miners earn and pay nothing: totalInBtc already omits
+ * their pool share and the charged maintenance omits their fees. Returns what was removed.
+ */
+function protectedAmounts(
+  raw: SoloMiningRawRecord | MinerWarsRawRecord,
+  poolReward: number,
+  protectedMaintenanceGmt: number,
+  fiatRate: number,
+) {
+  if (!raw.rewardProtection) return {};
+  const btcPrice = raw.incomeStatistic?.btcCourseInUsd ?? 0;
+  const gmtPrice = raw.incomeStatistic?.gmtPrice ?? 0;
+  const grossPool = (raw.poolRewardInBtc ?? 0) + (raw.goBtcPayBonus ?? 0);
+  const poolBtc = Math.max(0, grossPool - poolReward);
+  const maintenanceGmt = Math.max(0, protectedMaintenanceGmt);
+  if (poolBtc <= 0 && maintenanceGmt <= 0) return {};
+
+  const poolUSD = poolBtc * btcPrice;
+  const maintenanceUSD = maintenanceGmt * gmtPrice;
+  return {
+    protectedPoolReward: poolBtc,
+    protectedPoolRewardGMT: usdToGmt(poolUSD, gmtPrice),
+    protectedPoolRewardUSD: poolUSD,
+    protectedPoolRewardFiat: poolUSD * fiatRate,
+    protectedMaintenance: btcPrice > 0 ? maintenanceUSD / btcPrice : 0,
+    protectedMaintenanceGMT: maintenanceGmt,
+    protectedMaintenanceUSD: maintenanceUSD,
+    protectedMaintenanceFiat: maintenanceUSD * fiatRate,
   };
 }
 

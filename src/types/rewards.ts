@@ -158,6 +158,9 @@ export interface SoloMiningRawRecord {
   c2InBtc?: number;
   c1MaintenanceInGmt?: number;
   c2MaintenanceInGmt?: number;
+  chargedC1MaintenanceInGmt?: number | null;
+  chargedC2MaintenanceInGmt?: number | null;
+  rewardProtection?: string | null;
   totalDiscount?: number;
   reinvestmentStatus?: string | null;
   reinvestmentInPowerNftStatusExecuted?: boolean;
@@ -176,6 +179,9 @@ export interface MinerWarsRawRecord {
   c2InBtc?: number;
   c1MaintenanceInGmt?: number;
   c2MaintenanceInGmt?: number;
+  chargedC1MaintenanceInGmt?: number | null;
+  chargedC2MaintenanceInGmt?: number | null;
+  rewardProtection?: string | null;
   totalDiscount?: number;
   reinvestmentStatus?: string | null;
   reinvestmentInPowerNftStatusExecuted?: boolean;
@@ -251,6 +257,15 @@ export interface MiningEnrichedRecord {
   satsPerTh?: number;
   btcPriceAtTime?: number;
   btcPriceGmt?: number;
+  // Present only on days where GoMining's reward protection zeroed one or more miners.
+  protectedPoolReward?: number;
+  protectedPoolRewardGMT?: number;
+  protectedPoolRewardUSD?: number;
+  protectedPoolRewardFiat?: number;
+  protectedMaintenance?: number;
+  protectedMaintenanceGMT?: number;
+  protectedMaintenanceUSD?: number;
+  protectedMaintenanceFiat?: number;
 }
 
 export interface WalletTransactionEnrichedRecord {
